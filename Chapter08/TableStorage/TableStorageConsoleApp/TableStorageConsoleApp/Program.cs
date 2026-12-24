@@ -9,13 +9,18 @@ namespace TableStorageConsoleApp
         static void Main(string[] args)
         {
             Console.WriteLine("Loading...");
-            for(; ; )
+            var connectionString = Environment.GetEnvironmentVariable("AZURE_STORAGE_CONNECTION_STRING")
+                ?? "UseDevelopmentStorage=true";
+            var tableServiceClient = new TableServiceClient(connectionString);
+            var storageTableService = new StorageTableService(tableServiceClient);
+
+            for (; ; )
             {
-                ThrowException();
+                ThrowException(storageTableService);
             }
         }
 
-        static void ThrowException()
+        static void ThrowException(StorageTableService storageTableService)
         {
             try
             {
@@ -59,9 +64,6 @@ namespace TableStorageConsoleApp
                     Message = ex.Message,
                     Timestamp = DateTimeOffset.UtcNow
                 };
-                TableServiceClient tableServiceClient = new TableServiceClient("DefaultEndpointsProtocol=https;AccountName=<your account name>;AccountKey=<your account key>;EndpointSuffix=core.windows.net");
-
-                var storageTableService = new StorageTableService(tableServiceClient);
                 storageTableService.UpsertEntityAsync(entity).Wait();
                 Thread.Sleep(2000);
             }

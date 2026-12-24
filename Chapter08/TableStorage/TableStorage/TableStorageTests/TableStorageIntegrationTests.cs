@@ -24,8 +24,7 @@ namespace TableStorageTests
                 {
                     InitialData = new Dictionary<string, string>
                     {
-                        {"Azure:TenantId", ""},
-                        {"MasterFileUri", "https://table.core.windows.net"},
+                        {"AzureStorageConnectionString", "UseDevelopmentStorage=true"},
                         {nameof(MasterFileOptions.TableName), "TestFile"}
                     }
                 })

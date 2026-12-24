@@ -1,4 +1,6 @@
 ﻿using Azure.Identity;
+using AzureTableStorage.Extensions;
+using AzureTableStorage.Models;
 using Microsoft.Azure.Functions.Worker.Extensions.OpenApi.Extensions;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -15,16 +17,15 @@ public class Program
                 services.AddHttpClient();
                 services.AddMemoryCache();
 
-                services.AddAutoMapper(typeof(Program));
+                services.AddAutoMapper(cfg => { }, typeof(Program));
+                services.Configure<MasterFileOptions>(
+                    builder.Configuration.GetSection(nameof(MasterFileOptions)));
+                services.RegisterStorageTableServices(builder.Configuration);
             })
             .ConfigureFunctionsWorkerDefaults(workerApplication =>
              {
                  workerApplication.UseNewtonsoftJson();
              })
-            .ConfigureAppConfiguration((ctx, configuration) =>
-            {
-                var settings = configuration.Build();
-            })
             .Build();
 
         await host.RunAsync();

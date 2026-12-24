@@ -1,5 +1,4 @@
 ﻿using Azure.Data.Tables;
-using Azure.Identity;
 using AzureTableStorage.Abstractions;
 using AzureTableStorage.Services;
 using Microsoft.Extensions.Configuration;
@@ -12,9 +11,8 @@ namespace AzureTableStorage.Extensions
         public static IServiceCollection RegisterStorageTableServices(this IServiceCollection services, IConfiguration configuration)
         {
             services.AddSingleton<IStorageTableService, StorageTableService>();
-
-            services.AddSingleton(
-                new TableServiceClient("DefaultEndpointsProtocol=https;AccountName=<>;AccountKey=<>;EndpointSuffix=core.windows.net"));
+            var connectionString = configuration["AzureStorageConnectionString"] ?? "UseDevelopmentStorage=true";
+            services.AddSingleton(new TableServiceClient(connectionString));
             return services;
         }
     }
