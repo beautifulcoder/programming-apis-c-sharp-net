@@ -1,6 +1,23 @@
 # Refactor Follow-ups
 
-Follow-up backlog for repository-wide cleanup. No implementation in this pass.
+Follow-up backlog for repository-wide cleanup.
+
+## API boundaries
+
+- Controllers must use the service layer for application operations and must not
+  inject or call repository interfaces directly.
+- HTTP request and response shapes must use DTOs rather than persistence entities.
+- Map between request/response DTOs and entities in the application or
+  service/mapping layer, not through controller leakage of entity types.
+- Every action should declare the same DTO type as the response it returns.
+- This pass refactors the Cars API examples across Chapters 3, 4, 5, and 8
+  where controllers and DTO/entity boundaries are inconsistent.
+- Refactor completed: Cars controllers no longer inject or call
+  `ICarRepository`; list and detail operations now route through `ICarService`.
+- Refactor completed: list, detail, and update actions in the Cars examples now
+  use DTO shapes; update actions map DTOs to entities in the application layer.
+- Chapter 4 now has a `CarDto` and manual controller mapping so it has an
+  explicit HTTP boundary despite not using AutoMapper.
 
 ## Primary constructors
 

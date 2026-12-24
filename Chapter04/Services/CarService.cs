@@ -5,6 +5,20 @@ namespace Cars.Services
 {
     public class CarService(ICarRepository _carRepository) : ICarService
     {
+        public async Task<IEnumerable<Car>> GetAll(bool returnDeletedRecords = false)
+        {
+            return await _carRepository.GetAll(returnDeletedRecords);
+        }
+
+        public async Task<Car?> Get(int id)
+        {
+            if (id == 0)
+            {
+                throw new Exception("Invalid Id");
+            }
+            return await _carRepository.Get(id);
+        }
+
         public async Task<Car> Insert(Car car)
         {
             car.is_deleted ??= 0;

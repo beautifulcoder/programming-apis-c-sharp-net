@@ -11,6 +11,21 @@ dotnet build ProgrammingAPIs.slnx --nologo
 Build warnings include existing nullability and redundant package-reference
 warnings.
 
+## Forced rebuild findings
+
+A forced rebuild reported 111 repository-wide warnings. These findings are not
+caused by the API boundary refactor:
+
+- 184 `CS8618` warnings: non-nullable properties that are not initialized.
+- 16 `CS8603` warnings: possible null reference returns.
+- 10 `CS8619` warnings: nullability mismatches in test configuration dictionaries.
+- 6 `CS0105` warnings: duplicate `using` directives.
+- 6 `CS8602` warnings: possible null dereferences.
+
+Incremental builds may report zero warnings when outputs are up to date. A
+`dotnet build ProgrammingAPIs.slnx --no-restore --no-incremental` forced rebuild
+is needed to expose the full warning set.
+
 ## Vulnerable packages
 
 Automatically check for and upgrade vulnerable NuGet packages when building

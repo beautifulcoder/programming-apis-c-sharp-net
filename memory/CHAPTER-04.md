@@ -40,3 +40,21 @@ was verified to retain 398 active rows.
 
 The Chapter 4 API process and SQL Server container were stopped after testing.
 The SQL Server data volume was left intact.
+
+## API boundary smoke test
+
+After the API boundary refactor, Chapter 4 was rebuilt with 0 warnings and
+0 errors and tested against SQL Server:
+
+- Swagger JSON returned 200.
+- `GET /car` returned 398 active dataset cars.
+- `GET /car/999999` returned 404.
+- `POST /car` returned 201 and an `id`-shaped `CarDto` response.
+- `GET /car/{id}` returned the created DTO.
+- `PUT /car` returned 204 and the updated DTO was returned by a follow-up GET.
+- `DELETE /car/{id}` returned 204.
+- The temporary row was physically removed; the database retained 398 active
+  rows.
+
+The Chapter 4 API process was stopped and SQL Server container
+`programming-apis-cars-sqlserver-1` was stopped. Port 5283 was confirmed closed.

@@ -4,6 +4,7 @@ namespace Cars.Data.Interfaces
 {
     public interface ICarService
     {
+        Task<IEnumerable<Car>> Get(bool returnDeletedRecords, int pageNumber, int pageSize);
         Task<Car> Insert(Car car);
         Task<Car> Update(Car car);
         Task Delete(int id);

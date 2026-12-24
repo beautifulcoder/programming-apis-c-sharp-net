@@ -17,7 +17,6 @@ namespace Cars.Controllers
     [ApiController]
     [Route("[controller]")]
     public class CarController(
-        ICarRepository _carRepository,
         ICarService _carService,
         IMapper _mapper) : ControllerBase
     {
@@ -34,9 +33,10 @@ namespace Cars.Controllers
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-        public async Task<IEnumerable<Car>> Get(bool returnDeletedRecords = false)
+        public async Task<IEnumerable<CarDto>> Get(bool returnDeletedRecords = false)
         {
-            return await _carRepository.Get(returnDeletedRecords);
+            var cars = await _carService.GetAll(returnDeletedRecords);
+            return cars.Select(car => _mapper.Map<CarDto>(car));
         }
 
         [HttpGet("{id}")]
@@ -53,7 +53,7 @@ namespace Cars.Controllers
         }
 
         [HttpPost]
-        public async Task<ActionResult<Car>> Insert([FromBody] CarDto carAsDto)
+        public async Task<ActionResult<CarDto>> Insert([FromBody] CarDto carAsDto)
         {
             try
             {
@@ -84,11 +84,11 @@ namespace Cars.Controllers
         }
 
         [HttpPut]
-        public async Task<IActionResult> Put([FromBody] Car car)
+        public async Task<IActionResult> Put([FromBody] CarDto car)
         {
             try
             {
-                await _carService.Update(car);
+                await _carService.Update(_mapper.Map<Car>(car));
             }
             catch (Exception e)
             {

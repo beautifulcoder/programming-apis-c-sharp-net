@@ -5,6 +5,11 @@ namespace Cars.Services
 {
     public class CarService(ICarRepository _carRepository) : ICarService
     {
+        public async Task<IEnumerable<Car>> GetAll(bool returnDeletedRecords = false)
+        {
+            return await _carRepository.Get(returnDeletedRecords);
+        }
+
         public async Task<List<CarFlat>> Get(int id)
         {
             if (id == 0)

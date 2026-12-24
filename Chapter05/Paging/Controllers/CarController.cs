@@ -11,7 +11,6 @@ namespace Cars.Controllers
     [ApiController]
     [Route("[controller]")]
     public class CarController(
-        ICarRepository _carRepository,
         ICarService _carService,
         IMapper _mapper) : ControllerBase
     {
@@ -26,7 +25,7 @@ namespace Cars.Controllers
         /// <response code="404">Specified Car not found</response>
         /// <response code="500">An Internal Server Error prevented the request from being executed.</response>
         [HttpGet]
-        public async Task<ActionResult<IEnumerable<Car>>> Get(
+        public async Task<ActionResult<IEnumerable<CarDto>>> Get(
             [FromQuery] bool showDeleted = false,
             [FromQuery] int pageNumber = 1,
             [FromQuery] int pageSize = 10)
@@ -41,23 +40,23 @@ namespace Cars.Controllers
                 return BadRequest("pageSize must be greater than zero.");
             }
 
-            var cars = await _carRepository.Get(showDeleted, pageNumber, pageSize);
-            return Ok(cars);
+            var cars = await _carService.Get(showDeleted, pageNumber, pageSize);
+            return Ok(cars.Select(car => _mapper.Map<CarDto>(car)));
         }
 
         [HttpGet("{id}")]
-        public async Task<ActionResult<Car>> Get(int id)
+        public async Task<ActionResult<CarDto>> Get(int id)
         {
             var car = await _carService.Get(id);
             if (car == null)
             {
                 return NotFound();
             }
-            return car;
+            return _mapper.Map<CarDto>(car);
         }
 
         [HttpPost]
-        public async Task<ActionResult<Car>> Insert([FromBody] CarDto carAsDto)
+        public async Task<ActionResult<CarDto>> Insert([FromBody] CarDto carAsDto)
         {
             try
             {
@@ -79,11 +78,11 @@ namespace Cars.Controllers
         }
 
         [HttpPut]
-        public async Task<IActionResult> Put([FromBody] Car car)
+        public async Task<IActionResult> Put([FromBody] CarDto car)
         {
             try
             {
-                await _carService.Update(car);
+                await _carService.Update(_mapper.Map<Car>(car));
             }
             catch (Exception e)
             {
