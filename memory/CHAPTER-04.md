@@ -1,0 +1,42 @@
+# Chapter 4: Cars API and Swagger
+
+## Scope
+
+Chapter 4 adds Swagger/OpenAPI documentation to the Cars API. The Swagger UI
+and JSON document are enabled in Development. The HTTP launch profile listens
+on `http://localhost:5283`.
+
+## Build and run
+
+From the repository root:
+
+```powershell
+dotnet build Chapter04\Cars.csproj --no-restore --nologo
+dotnet run --no-build --launch-profile http --project Chapter04\Cars.csproj
+```
+
+The Chapter 4 project built with 0 warnings and 0 errors. Open `/swagger` for
+the UI or `/swagger/v1/swagger.json` for the OpenAPI document. The examples
+that access car records still require the local SQL Server database; start it
+with `.\setup-sqlserver.ps1`.
+
+The first database setup attempt raced SQL Server's recovery of the existing
+`Cars` database: the connection probe succeeded before database recovery
+finished, so schema initialization failed with “Database 5 cannot be
+autostarted during server shutdown or startup.” The setup script now waits for
+an existing `Cars` database to report `ONLINE` before initializing the schema;
+it still allows a missing database so first-time setup can create it. The
+updated script completed successfully against the existing volume.
+
+## HTTP smoke test
+
+Swagger UI and JSON both returned 200. `GET /car` returned the 398 active
+dataset cars, and `GET /car/999999` returned 404. A temporary car was created
+with `POST /car` (201), read back with its default `is_deleted: 0`, updated
+with `PUT /car` (204), and soft-deleted with `DELETE /car/{id}` (204).
+Chapter 4's single-car GET still returns a soft-deleted car with
+`is_deleted: 1`; the temporary row was then physically removed. The database
+was verified to retain 398 active rows.
+
+The Chapter 4 API process and SQL Server container were stopped after testing.
+The SQL Server data volume was left intact.

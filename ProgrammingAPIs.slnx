@@ -1,0 +1,41 @@
+<Solution>
+  <Folder Name="/Chapter03/">
+    <Project Path="Chapter03/Cars.csproj" />
+  </Folder>
+  <Folder Name="/Chapter04/">
+    <Project Path="Chapter04/Cars.csproj" />
+  </Folder>
+  <Folder Name="/Chapter05/" />
+  <Folder Name="/Chapter05/Paging/">
+    <Project Path="Chapter05/Paging/Cars.csproj" />
+  </Folder>
+  <Folder Name="/Chapter05/Validation/">
+    <Project Path="Chapter05/Validation/Cars.csproj" />
+  </Folder>
+  <Folder Name="/Chapter06/">
+    <Project Path="Chapter06/FunctionsChapter06/FunctionsChapter06.csproj" />
+  </Folder>
+  <Folder Name="/Chapter07/">
+    <Project Path="Chapter07/DurableFunctionsChapter07/DurableFunctionsChapter07.csproj" />
+  </Folder>
+  <Folder Name="/Chapter08/" />
+  <Folder Name="/Chapter08/DTO/">
+    <Project Path="Chapter08/DTO/Cars.csproj" />
+  </Folder>
+  <Folder Name="/Chapter08/Options/">
+    <Project Path="Chapter08/Options/Cars.csproj" />
+  </Folder>
+  <Folder Name="/Chapter08/TableStorage/" />
+  <Folder Name="/Chapter08/TableStorage/TableStorage/">
+    <Project Path="Chapter08/TableStorage/TableStorage/AzureTableStorage/AzureTableStorage.csproj" />
+    <Project Path="Chapter08/TableStorage/TableStorage/AzureTableStorageTests/AzureTableStorageTests.csproj" />
+    <Project Path="Chapter08/TableStorage/TableStorage/TableStorageTests/TableStorageTests.csproj" />
+  </Folder>
+  <Folder Name="/Chapter08/TableStorage/TableStorageConsoleApp/">
+    <Project Path="Chapter08/TableStorage/TableStorageConsoleApp/TableStorageConsoleApp/TableStorageConsoleApp.csproj" />
+  </Folder>
+  <Folder Name="/Chapter09/">
+    <Project Path="Chapter09/AuthAndAuthChapter09/AuthAndAuthChapter09.csproj" />
+    <Project Path="Chapter09/ClientApp/ClientApp.csproj" />
+  </Folder>
+</Solution>
