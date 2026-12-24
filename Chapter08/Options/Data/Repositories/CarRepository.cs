@@ -25,16 +25,16 @@ public class CarRepository : ICarRepository
             builder.Where("is_deleted=0");
         }
         using var db = databaseConnectionFactory.GetConnection();
-        return await db.QueryAsync<Car>(sqlTemplate.RawSql,sqlTemplate.Parameters);
+        return await db.QueryAsync<Car>(sqlTemplate.RawSql, sqlTemplate.Parameters);
     }
-    
+
     public async Task<List<CarFlat?>> Get(int id)
     {
         var query = "select * from car c left join options o on o.car_id = c.id where c.id = @id";
         using var db = databaseConnectionFactory.GetConnection();
-        return (await db.QueryAsync<CarFlat>(query, new {id})).ToList();
-    } 
-    
+        return (await db.QueryAsync<CarFlat>(query, new { id })).ToList();
+    }
+
     public async Task<int> UpsertAsync(Car car)
     {
         using var db = databaseConnectionFactory.GetConnection();
@@ -75,5 +75,5 @@ public class CarRepository : ICarRepository
         var query = "UPDATE car SET Is_Deleted = 1 WHERE Id = @Id";
         return await db.ExecuteAsync(query, new { Id = id });
     }
-    
+
 }

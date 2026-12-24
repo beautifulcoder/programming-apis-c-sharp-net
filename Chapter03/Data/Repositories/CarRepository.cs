@@ -21,7 +21,7 @@ public class CarRepository : ICarRepository
         var sql =
             $@"SELECT * 
        FROM  
-            Cars C 
+            Car C
        WHERE 
             C.id = @{nameof(carId)} 
             AND C.is_deleted = 0";
@@ -34,7 +34,7 @@ public class CarRepository : ICarRepository
         return car;
     }
 
-    private async Task<T> QueryFirstOrDefaultAsync<T>(string sql, params object[] param)
+    private async Task<T?> QueryFirstOrDefaultAsync<T>(string sql, object param)
     {
         using var db = databaseConnectionFactory.GetConnection();
         return await db.QueryFirstOrDefaultAsync<T>(sql, param);
@@ -95,5 +95,5 @@ public class CarRepository : ICarRepository
         var query = "UPDATE car SET Is_Deleted = 1 WHERE Id = @Id";
         return await db.ExecuteAsync(query, new { Id = id });
     }
-    
+
 }

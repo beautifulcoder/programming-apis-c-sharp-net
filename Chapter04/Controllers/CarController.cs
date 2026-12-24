@@ -17,9 +17,9 @@ namespace Cars.Controllers
             ICarRepository carRepository,
             ICarService carService)
         {
-           _logger = logger;
-           _carRepository = carRepository;
-           _carService = carService;
+            _logger = logger;
+            _carRepository = carRepository;
+            _carService = carService;
         }
 
         [HttpGet]
@@ -27,7 +27,7 @@ namespace Cars.Controllers
         {
             return await _carRepository.GetAll(returnDeletedRecords);
         }
-        
+
         [HttpGet("{id}")]
         public async Task<ActionResult<Car>> Get(int id)
         {
@@ -48,7 +48,7 @@ namespace Cars.Controllers
             }
             catch (Exception e)
             {
-                return BadRequest(e);             
+                return BadRequest(e);
             }
 
             return CreatedAtAction(nameof(Get), new { id = car.Id }, car);
@@ -68,8 +68,8 @@ namespace Cars.Controllers
 
             return NoContent();
         }
-        
-        
+
+
         [HttpDelete("{id}")]
         public async Task<IActionResult> Delete(int id)
         {

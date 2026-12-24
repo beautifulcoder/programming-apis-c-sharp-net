@@ -7,9 +7,9 @@ namespace Cars.Data.Interfaces
         Task<IEnumerable<Car>> GetAll(bool returnDeletedRecords = false);
 
         Task<Car?> Get(int id);
-        
+
         Task<int> UpsertAsync(Car car);
-        
+
         Task<int> DeleteAsync(int id);
     }
 }

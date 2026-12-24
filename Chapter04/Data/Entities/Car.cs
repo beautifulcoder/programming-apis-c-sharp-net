@@ -12,5 +12,5 @@ public class Car
     public string acceleration { get; set; } = null!;
     public string model_year { get; set; } = null!;
     public string origin { get; set; } = null!;
-    public string? is_deleted { get; set;}
+    public int? is_deleted { get; set; }
 }

@@ -12,6 +12,6 @@
         public string Acceleration { get; set; }
         public string ModelYear { get; set; }
         public string Origin { get; set; }
-        public string Is_Deleted { get; set; }
+        public int? Is_Deleted { get; set; } = 0;
     }
 }

@@ -24,6 +24,7 @@ namespace Cars.Data.Profiles
             CreateMap<List<CarFlat>, CarDto>()
                 .ForPath(dest => dest.Id, opt => opt.MapFrom(src => src.First().id))
                 .ForPath(dest => dest.Name, opt => opt.MapFrom(src => src.First().name))
+                .ForPath(dest => dest.Is_Deleted, opt => opt.MapFrom(src => src.First().is_deleted))
                 .ForMember(dest => dest.Options, opt => opt.MapFrom(src => src));
 
             CreateMap<OptionsDto, CarFlat>()

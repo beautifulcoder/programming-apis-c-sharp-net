@@ -7,10 +7,7 @@ using Cars.Data.Repositories;
 using Cars.Validators;
 using Microsoft.AspNetCore.Mvc;
 using FluentValidation.Results;
-using Cars.Validators;
 using FluentValidation;
-using FluentValidation.Results;
-using Microsoft.AspNetCore.Mvc;
 
 namespace Cars.Controllers
 {
@@ -29,9 +26,9 @@ namespace Cars.Controllers
             ICarService carService,
             IMapper mapper)
         {
-           _logger = logger;
-           _carRepository = carRepository;
-           _carService = carService;
+            _logger = logger;
+            _carRepository = carRepository;
+            _carService = carService;
             _mapper = mapper;
         }
 
@@ -51,7 +48,7 @@ namespace Cars.Controllers
         {
             return await _carRepository.Get(returnDeletedRecords);
         }
-        
+
         [HttpGet("{id}")]
         public async Task<ActionResult<Car>> Get(int id)
         {
@@ -83,7 +80,7 @@ namespace Cars.Controllers
                 var location = $"https://localhost:5001/car/{insertedCarDto.Id}";
                 return Created(location, insertedCarDto);
             }
-            catch(ValidationException e)
+            catch (ValidationException e)
             {
                 IEnumerable<ValidationFailure> errors = e.Errors;
                 return BadRequest(errors);
@@ -108,8 +105,8 @@ namespace Cars.Controllers
 
             return NoContent();
         }
-        
-        
+
+
         [HttpDelete("{id}")]
         public async Task<IActionResult> Delete(int id)
         {

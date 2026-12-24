@@ -23,9 +23,9 @@ namespace Cars.Controllers
             ICarService carService,
             IMapper mapper)
         {
-           _logger = logger;
-           _carRepository = carRepository;
-           _carService = carService;
+            _logger = logger;
+            _carRepository = carRepository;
+            _carService = carService;
             _mapper = mapper;
         }
 
@@ -41,7 +41,7 @@ namespace Cars.Controllers
         {
             return await _carRepository.GetAll(returnDeletedRecords);
         }
-        
+
         [HttpGet("{id}")]
         public async Task<ActionResult<Car>> Get(int id)
         {
@@ -89,8 +89,8 @@ namespace Cars.Controllers
 
             return NoContent();
         }
-        
-        
+
+
         [HttpDelete("{id}")]
         public async Task<IActionResult> Delete(int id)
         {

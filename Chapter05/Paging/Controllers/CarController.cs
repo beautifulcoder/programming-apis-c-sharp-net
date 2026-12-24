@@ -23,9 +23,9 @@ namespace Cars.Controllers
             ICarService carService,
             IMapper mapper)
         {
-           _logger = logger;
-           _carRepository = carRepository;
-           _carService = carService;
+            _logger = logger;
+            _carRepository = carRepository;
+            _carService = carService;
             _mapper = mapper;
         }
 
@@ -39,11 +39,25 @@ namespace Cars.Controllers
         /// <response code="404">Specified Car not found</response>
         /// <response code="500">An Internal Server Error prevented the request from being executed.</response>
         [HttpGet]
-        public async Task<IEnumerable<Car>> Get([FromRoute] bool showDeleted, int pageNumber, int pageSize )
+        public async Task<ActionResult<IEnumerable<Car>>> Get(
+            [FromQuery] bool showDeleted = false,
+            [FromQuery] int pageNumber = 1,
+            [FromQuery] int pageSize = 10)
         {
-            return await _carRepository.Get(showDeleted, pageNumber, pageSize);
+            if (pageNumber < 1)
+            {
+                return BadRequest("pageNumber must be greater than zero.");
+            }
+
+            if (pageSize < 1)
+            {
+                return BadRequest("pageSize must be greater than zero.");
+            }
+
+            var cars = await _carRepository.Get(showDeleted, pageNumber, pageSize);
+            return Ok(cars);
         }
-        
+
         [HttpGet("{id}")]
         public async Task<ActionResult<Car>> Get(int id)
         {
@@ -91,8 +105,8 @@ namespace Cars.Controllers
 
             return NoContent();
         }
-        
-        
+
+
         [HttpDelete("{id}")]
         public async Task<IActionResult> Delete(int id)
         {
