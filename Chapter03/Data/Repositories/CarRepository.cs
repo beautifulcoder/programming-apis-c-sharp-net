@@ -7,14 +7,8 @@ namespace Cars.Data.Repositories;
 // Resources
 // https://github.com/DapperLib/Dapper
 // https://github.com/DapperLib/Dapper/tree/main/Dapper.SqlBuilder
-public class CarRepository : ICarRepository
+public class CarRepository(DatabaseConnectionFactory _databaseConnectionFactory) : ICarRepository
 {
-    readonly DatabaseConnectionFactory databaseConnectionFactory;
-
-    public CarRepository(DatabaseConnectionFactory databaseConnectionFactory)
-    {
-        this.databaseConnectionFactory = databaseConnectionFactory;
-    }
 
     public async Task<Car?> Get(int carId)
     {
@@ -36,7 +30,7 @@ public class CarRepository : ICarRepository
 
     private async Task<T?> QueryFirstOrDefaultAsync<T>(string sql, object param)
     {
-        using var db = databaseConnectionFactory.GetConnection();
+        using var db = _databaseConnectionFactory.GetConnection();
         return await db.QueryFirstOrDefaultAsync<T>(sql, param);
     }
 
@@ -51,13 +45,13 @@ public class CarRepository : ICarRepository
         {
             builder.Where("is_deleted=0");
         }
-        using var db = databaseConnectionFactory.GetConnection();
+        using var db = _databaseConnectionFactory.GetConnection();
         return await db.QueryAsync<Car>(sqlTemplate.RawSql, sqlTemplate.Parameters);
     }
 
     public async Task<int> UpsertAsync(Car car)
     {
-        using var db = databaseConnectionFactory.GetConnection();
+        using var db = _databaseConnectionFactory.GetConnection();
         var sql = @"
         DECLARE @InsertedRows AS TABLE (Id int);
         MERGE INTO Car AS target
@@ -91,7 +85,7 @@ public class CarRepository : ICarRepository
     }
     public async Task<int> DeleteAsync(int id)
     {
-        using var db = databaseConnectionFactory.GetConnection();
+        using var db = _databaseConnectionFactory.GetConnection();
         var query = "UPDATE car SET Is_Deleted = 1 WHERE Id = @Id";
         return await db.ExecuteAsync(query, new { Id = id });
     }

@@ -3,15 +3,8 @@ using Cars.Data.Interfaces;
 
 namespace Cars.Services
 {
-    public class CarService : ICarService
+    public class CarService(ICarRepository _carRepository) : ICarService
     {
-        private readonly ICarRepository _carRepository;
-
-        public CarService(ICarRepository carRepository)
-        {
-            _carRepository = carRepository;
-        }
-
         public async Task<Car> Insert(Car car)
         {
             car.is_deleted ??= 0;

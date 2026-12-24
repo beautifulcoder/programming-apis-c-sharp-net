@@ -10,24 +10,11 @@ namespace Cars.Controllers
 {
     [ApiController]
     [Route("[controller]")]
-    public class CarController : ControllerBase
+    public class CarController(
+        ICarRepository _carRepository,
+        ICarService _carService,
+        IMapper _mapper) : ControllerBase
     {
-        private readonly ILogger<CarController> _logger;
-        private readonly ICarRepository _carRepository;
-        private readonly ICarService _carService;
-        private readonly IMapper _mapper;
-
-
-        public CarController(ILogger<CarController> logger,
-            ICarRepository carRepository,
-            ICarService carService,
-            IMapper mapper)
-        {
-            _logger = logger;
-            _carRepository = carRepository;
-            _carService = carService;
-            _mapper = mapper;
-        }
 
         /// <summary>
         /// Get all the cars in the Database 
@@ -69,7 +56,7 @@ namespace Cars.Controllers
                 var location = $"https://localhost:5001/car/{insertedCarDto.Id}";
                 return Created(location, insertedCarDto);
             }
-            catch (Exception e)
+            catch (Exception)
             {
                 return StatusCode(StatusCodes.Status500InternalServerError);
             }

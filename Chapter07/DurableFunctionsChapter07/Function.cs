@@ -5,19 +5,16 @@ using Microsoft.Extensions.Logging;
 
 namespace FunctionsChapter6
 {
-    public class Function
+    public class Function(ILogger<Function> _logger)
     {
-        private readonly ILogger<Function> _logger;
-
-        public Function(ILogger<Function> logger)
-        {
-            _logger = logger;
-        }
 
         [Function("Function")]
         public IActionResult Run([HttpTrigger(AuthorizationLevel.Anonymous, "get", "post")] HttpRequest req)
         {
-            _logger.LogInformation("C# HTTP trigger function processed a request.");
+            _logger.LogInformation(
+                "C# HTTP trigger function processed a {Method} request to {Path}.",
+                req.Method,
+                req.Path);
             return new OkObjectResult("Welcome to Azure Functions!");
         }
     }

@@ -15,3 +15,4 @@ and decisions and may need verification against the current repository.
 - [Chapter 7](CHAPTER-07.md) - Local Durable Functions and Azurite.
 - [Chapter 8](CHAPTER-08.md) - DTOs, options, Table Storage, and local findings.
 - [Chapter 9](CHAPTER-09.md) - Authentication examples and local versus Azure behavior.
+- [Refactor follow-ups](REFACTOR.md) - Primary constructor and testing cleanup backlog.

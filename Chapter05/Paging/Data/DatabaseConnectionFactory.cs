@@ -4,18 +4,13 @@ using Microsoft.Extensions.Options;
 
 namespace Cars.Data;
 
-public class DatabaseConnectionFactory
+public class DatabaseConnectionFactory(IOptions<DbSettings> _dbSettings)
 {
-    readonly DbSettings dbSettings;
-
-    public DatabaseConnectionFactory(IOptions<DbSettings> dbSettings)
-    {
-        this.dbSettings = dbSettings.Value;
-    }
+    readonly DbSettings _settings = _dbSettings.Value;
 
     public IDbConnection GetConnection()
     {
-        var connection = new SqlConnection(dbSettings.DefaultConnection);
+        var connection = new SqlConnection(_settings.DefaultConnection);
         connection.Open();
         return connection;
     }

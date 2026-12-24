@@ -6,16 +6,10 @@ using TableStorageConsoleApp.Models;
 
 namespace TableStorageConsoleApp.Services
 {
-    public class StorageTableService : IStorageTableService
+    public class StorageTableService(TableServiceClient _tableServiceClient) : IStorageTableService
     {
-        private readonly TableServiceClient _tableServiceClient;
-        private readonly Task<Response<TableItem>> _tableCreationTask;
-
-        public StorageTableService(TableServiceClient tableServiceClient)
-        {
-            _tableServiceClient = tableServiceClient;
-            _tableCreationTask = _tableServiceClient.CreateTableIfNotExistsAsync("ExceptionsTable");
-        }
+        private readonly Task<Response<TableItem>> _tableCreationTask =
+            _tableServiceClient.CreateTableIfNotExistsAsync("ExceptionsTable");
 
         public async Task<Response> UpsertEntityAsync(TableModel entity)
         {

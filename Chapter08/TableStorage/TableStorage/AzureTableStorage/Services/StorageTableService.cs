@@ -7,16 +7,12 @@ using Microsoft.Extensions.Options;
 
 namespace AzureTableStorage.Services
 {
-    public class StorageTableService : IStorageTableService
+    public class StorageTableService(
+        TableServiceClient _tableServiceClient,
+        IOptions<MasterFileOptions> _options) : IStorageTableService
     {
-        private readonly TableServiceClient _tableServiceClient;
-        private readonly Task<Response<TableItem>> _tableCreationTask;
-
-        public StorageTableService(TableServiceClient tableServiceClient, IOptions<MasterFileOptions> options)
-        {
-            _tableServiceClient = tableServiceClient;
-            _tableCreationTask = _tableServiceClient.CreateTableIfNotExistsAsync(options.Value.TableName);
-        }
+        private readonly Task<Response<TableItem>> _tableCreationTask =
+            _tableServiceClient.CreateTableIfNotExistsAsync(_options.Value.TableName);
 
         public async Task<Response> UpsertEntityAsync(MasterFileTableModel entity)
         {

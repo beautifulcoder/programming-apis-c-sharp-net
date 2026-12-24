@@ -7,20 +7,10 @@ namespace Cars.Controllers
 {
     [ApiController]
     [Route("[controller]")]
-    public class CarController : ControllerBase
+    public class CarController(
+        ICarRepository _carRepository,
+        ICarService _carService) : ControllerBase
     {
-        private readonly ILogger<CarController> _logger;
-        private readonly ICarRepository _carRepository;
-        private readonly ICarService _carService;
-
-        public CarController(ILogger<CarController> logger,
-            ICarRepository carRepository,
-            ICarService carService)
-        {
-            _logger = logger;
-            _carRepository = carRepository;
-            _carService = carService;
-        }
 
         [HttpGet]
         public async Task<IEnumerable<Car>> GetAll(bool returnDeletedRecords = false)
