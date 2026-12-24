@@ -15,7 +15,7 @@ public partial class Program
         builder.Services.AddEndpointsApiExplorer();
         builder.Services.AddSwaggerGen();
 
-        builder.Services.AddAutoMapper(typeof(Program));
+        builder.Services.AddAutoMapper(cfg => { }, typeof(Program));
 
         builder.Services.AddSwaggerGen(
          c =>
@@ -34,8 +34,6 @@ public partial class Program
                          Url = new Uri("https://jesseliberty.com")
                      }
                  });
-             var xmlFilename = System.IO.Path.Combine(System.AppContext.BaseDirectory, $"{Assembly.GetExecutingAssembly().GetName().Name}.xml");
-             c.IncludeXmlComments(xmlFilename);
          });
 
 

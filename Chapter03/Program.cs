@@ -13,7 +13,7 @@ public partial class Program
         builder.Services.AddEndpointsApiExplorer();
         builder.Services.AddSwaggerGen();
 
-        builder.Services.AddAutoMapper(typeof(Program));
+        builder.Services.AddAutoMapper(cfg => { }, typeof(Program));
         // Load DB configuration and register the connection factory for injection
         var configuration = builder.Configuration;
         builder.Services.Configure<DbSettings>(configuration.GetSection("ConnectionStrings"));

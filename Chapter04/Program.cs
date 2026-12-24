@@ -28,8 +28,6 @@ builder.Services.AddSwaggerGen(
                  Url = new Uri("https://jesseliberty.com")
              }
          });
-     var xmlFilename = System.IO.Path.Combine(System.AppContext.BaseDirectory, $"{Assembly.GetExecutingAssembly().GetName().Name}.xml");
-     x.IncludeXmlComments(xmlFilename);
  });
 
 // Load DB configuration and register the connection factory for injection
