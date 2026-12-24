@@ -61,6 +61,31 @@ With the following software and hardware list you can run all code files present
 | SQL Server or equivalent | Windows |
 | Git | GitHub |
 
+## Local SQL Server for the Cars examples
+
+The Cars APIs in chapters 3, 4, 5 and 8 use a shared SQL Server 2025 Developer
+container. Docker must be running, and using the image requires acceptance of
+the [SQL Server container license terms](https://mcr.microsoft.com/en-us/artifact/mar/mssql/server/about).
+From the repository root in PowerShell, run:
+
+```powershell
+.\setup-sqlserver.ps1
+```
+
+The script generates a local password in the ignored `.env` file, starts the
+container on `127.0.0.1,14333`, creates the `Cars` database and its tables if
+needed, and configures .NET user secrets shared by the Cars projects. Run the
+APIs in the Development environment to use those secrets. The database starts
+empty; the SQL Server volume persists across container restarts. Rerun the
+script after starting Docker to start the container and verify its setup.
+
+The local connection trusts the container's self-signed certificate and uses
+the `sa` account for convenience; it is not suitable for production. Changing
+or deleting `.env` does not change the password already stored in the SQL
+Server volume.
+
+The SQL Server 2025 volume is named `programming-apis-cars_sqlserver-data-2025`.
+
 ## Related products
 * Building an API Product [[Packt]](https://www.packtpub.com/en-in/product/building-an-api-product-9781837638536) [[Amazon]](https://a.co/d/817lB7v)
 * .NET MAUI for C# Developers [[Packt]](https://www.packtpub.com/en-in/product/net-maui-for-c-developers-9781837631520) [[Amazon]](https://a.co/d/gVYwBtC)

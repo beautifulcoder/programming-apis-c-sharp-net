@@ -1,0 +1,15 @@
+services:
+    sqlserver:
+        image: mcr.microsoft.com/mssql/server:2025-latest
+        environment:
+            ACCEPT_EULA: "Y"
+            MSSQL_PID: Developer
+            MSSQL_SA_PASSWORD: ${MSSQL_SA_PASSWORD:?Run the database setup script first}
+        ports:
+            - "127.0.0.1:14333:1433"
+        volumes:
+            - sqlserver-data:/var/opt/mssql
+
+volumes:
+    sqlserver-data:
+        name: programming-apis-cars_sqlserver-data-2025

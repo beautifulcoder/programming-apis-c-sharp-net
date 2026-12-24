@@ -15,6 +15,9 @@
 /Chapter09/ClientApp/obj
 /Chapter09/ClientApp/bin
 *.user
+**/bin/
+**/obj/
+/.env
 /Chapter03/.vs
 /Chapter03/bin
 /Chapter03/obj
