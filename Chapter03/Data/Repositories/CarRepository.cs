@@ -83,6 +83,26 @@ public class CarRepository(DatabaseConnectionFactory _databaseConnectionFactory)
         var newId = await db.QuerySingleOrDefaultAsync<int>(sql, car);
         return newId == 0 ? car.id : newId;
     }
+
+    public async Task<int> UpdateAsync(Car car)
+    {
+        const string sql = """
+            UPDATE Car
+            SET name = @name,
+                mpg = @mpg,
+                cylinders = @cylinders,
+                displacement = @displacement,
+                horsepower = @horsepower,
+                weight = @weight,
+                acceleration = @acceleration,
+                model_year = @model_year,
+                origin = @origin
+            WHERE id = @id
+            """;
+        using var db = _databaseConnectionFactory.GetConnection();
+        return await db.ExecuteAsync(sql, car);
+    }
+
     public async Task<int> DeleteAsync(int id)
     {
         using var db = _databaseConnectionFactory.GetConnection();

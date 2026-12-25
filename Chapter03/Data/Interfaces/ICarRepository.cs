@@ -10,6 +10,8 @@ namespace Cars.Data.Interfaces
 
         Task<int> UpsertAsync(Car car);
 
+        Task<int> UpdateAsync(Car car);
+
         Task<int> DeleteAsync(int id);
     }
 }

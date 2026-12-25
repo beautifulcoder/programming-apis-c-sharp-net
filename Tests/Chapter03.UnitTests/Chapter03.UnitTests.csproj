@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <DefineConstants>$(DefineConstants);DEFAULT_DELETED;GET_ALL</DefineConstants>
+    <DefineConstants>$(DefineConstants);DEFAULT_DELETED;GET_ALL;CHAPTER03</DefineConstants>
   </PropertyGroup>
   <Import Project="..\Cars.UnitTests.props" />
   <ItemGroup>

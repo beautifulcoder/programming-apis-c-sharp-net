@@ -41,11 +41,7 @@ namespace Cars.Services
                 throw new Exception("Id must be set");
             }
 
-            var oldId = car.id;
-
-            var newId = await _carRepository.UpsertAsync(car);
-
-            if (newId != oldId)
+            if (await _carRepository.UpdateAsync(car) != 1)
             {
                 throw new Exception("Failed to update car");
             }

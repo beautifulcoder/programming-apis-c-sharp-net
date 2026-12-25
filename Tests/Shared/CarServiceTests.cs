@@ -117,21 +117,45 @@ public class CarServiceTests
     public async Task UpdateRejectsZeroIdWithoutCallingRepository()
     {
         await Assert.ThrowsAsync<Exception>(() => _service.Update(CreateCar()));
+#if CHAPTER03
+        Assert.Null(_repository.UpdatedCar);
+#else
         Assert.Null(_repository.UpsertedCar);
+#endif
     }
 
     [Fact]
     public async Task UpdateReturnsCarWhenIdMatches()
     {
         var car = CreateCar(7);
+#if CHAPTER03
+        _repository.UpdateResult = 1;
+#else
         _repository.UpsertResult = 7;
+#endif
 
         var result = await _service.Update(car);
 
         Assert.Same(car, result);
+#if CHAPTER03
+        Assert.Same(car, _repository.UpdatedCar);
+        Assert.Null(_repository.UpsertedCar);
+#else
         Assert.Same(car, _repository.UpsertedCar);
+#endif
     }
 
+#if CHAPTER03
+    [Fact]
+    public async Task UpdateRejectsMissingCarWithoutInserting()
+    {
+        var car = CreateCar(7);
+
+        await Assert.ThrowsAsync<Exception>(() => _service.Update(car));
+        Assert.Same(car, _repository.UpdatedCar);
+        Assert.Null(_repository.UpsertedCar);
+    }
+#else
     [Theory]
     [InlineData(0)]
     [InlineData(8)]
@@ -143,6 +167,7 @@ public class CarServiceTests
         await Assert.ThrowsAsync<Exception>(() => _service.Update(car));
         Assert.Same(car, _repository.UpsertedCar);
     }
+#endif
 
     [Fact]
     public async Task DeleteRejectsMissingCarWithoutDeleting()
@@ -268,6 +293,17 @@ public class CarServiceTests
 #endif
             return Task.FromResult(UpsertResult);
         }
+
+#if CHAPTER03
+        public Car? UpdatedCar { get; private set; }
+        public int UpdateResult { get; set; }
+
+        public Task<int> UpdateAsync(Car car)
+        {
+            UpdatedCar = car;
+            return Task.FromResult(UpdateResult);
+        }
+#endif
 
         public Task<int> DeleteAsync(int id)
         {
