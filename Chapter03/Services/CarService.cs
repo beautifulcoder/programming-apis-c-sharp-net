@@ -10,7 +10,7 @@ namespace Cars.Services
             return await _carRepository.GetAll(returnDeletedRecords);
         }
 
-        public async Task<Car> Get(int id)
+        public async Task<Car?> Get(int id)
         {
             if (id == 0)
             {
@@ -62,8 +62,6 @@ namespace Cars.Services
             }
 
             await _carRepository.DeleteAsync(id);
-
-            return;
         }
     }
 }

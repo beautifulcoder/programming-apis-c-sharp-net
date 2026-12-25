@@ -55,14 +55,12 @@ namespace Cars.Services
         {
             var car = await _carRepository.Get(id);
 
-            if (car == null)
+            if (car.Count == 0)
             {
                 throw new Exception("Car not found");
             }
 
             await _carRepository.DeleteAsync(id);
-
-            return;
         }
     }
 }

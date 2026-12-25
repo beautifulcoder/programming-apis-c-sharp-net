@@ -62,8 +62,6 @@ namespace Cars.Services
             }
 
             await _carRepository.DeleteAsync(id);
-
-            return;
         }
     }
 }

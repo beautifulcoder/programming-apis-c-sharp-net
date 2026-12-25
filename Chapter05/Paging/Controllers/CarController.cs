@@ -1,9 +1,7 @@
-using System.Net.Mime;
 using AutoMapper;
 using Cars.Data.DTOs;
 using Cars.Data.Entities;
 using Cars.Data.Interfaces;
-using Cars.Data.Repositories;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Cars.Controllers
@@ -18,8 +16,8 @@ namespace Cars.Controllers
         /// <summary>
         /// Get all the cars in the Database 
         /// </summary>
-        /// <param name="returnDeletedRecords">If true, the method will return all the records</param> 
-        /// <param name="pageOffset">which page to display</param>
+        /// <param name="showDeleted">If true, the method will return all the records</param>
+        /// <param name="pageNumber">which page to display</param>
         /// <param name="pageSize">how many records to display per page</param>
         /// <response code="200">Cars returned</response>
         /// <response code="404">Specified Car not found</response>
@@ -60,11 +58,6 @@ namespace Cars.Controllers
         {
             try
             {
-                if (carAsDto == null)
-                {
-                    return BadRequest("No car was provided");
-                }
-
                 var carToInsert = _mapper.Map<Car>(carAsDto);
                 var insertedCar = await _carService.Insert(carToInsert);
                 var insertedCarDto = _mapper.Map<CarDto>(insertedCar);

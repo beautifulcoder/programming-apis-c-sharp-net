@@ -3,7 +3,6 @@ using AutoMapper;
 using Cars.Data.DTOs;
 using Cars.Data.Entities;
 using Cars.Data.Interfaces;
-using Cars.Data.Repositories;
 using Cars.Validators;
 using Microsoft.AspNetCore.Mvc;
 using FluentValidation.Results;
@@ -52,11 +51,6 @@ namespace Cars.Controllers
         {
             try
             {
-                if (carAsDto == null)
-                {
-                    return BadRequest("No car was provided");
-                }
-
                 CarDtoValidator validator = new CarDtoValidator();
 
                 validator.ValidateAndThrow(carAsDto);

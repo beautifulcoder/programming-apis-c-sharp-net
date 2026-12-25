@@ -1,9 +1,7 @@
-using System.Net.Mime;
 using AutoMapper;
 using Cars.Data.DTOs;
 using Cars.Data.Entities;
 using Cars.Data.Interfaces;
-using Cars.Data.Repositories;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Cars.Controllers
@@ -45,11 +43,6 @@ namespace Cars.Controllers
         {
             try
             {
-                if (carAsDto == null)
-                {
-                    return BadRequest("No car was provided");
-                }
-
                 var carToInsert = _mapper.Map<Car>(carAsDto);
                 var insertedCar = await _carService.Insert(carToInsert);
                 var insertedCarDto = _mapper.Map<CarDto>(insertedCar);

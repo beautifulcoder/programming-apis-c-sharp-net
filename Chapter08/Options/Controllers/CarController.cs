@@ -3,14 +3,10 @@ using AutoMapper;
 using Cars.Data.DTOs;
 using Cars.Data.Entities;
 using Cars.Data.Interfaces;
-using Cars.Data.Repositories;
 using Cars.Validators;
 using Microsoft.AspNetCore.Mvc;
 using FluentValidation.Results;
-using Cars.Validators;
 using FluentValidation;
-using FluentValidation.Results;
-using Microsoft.AspNetCore.Mvc;
 
 namespace Cars.Controllers
 {
@@ -43,7 +39,7 @@ namespace Cars.Controllers
         public async Task<ActionResult<CarDto>> Get(int id)
         {
             var car = await _carService.Get(id);
-            if (car == null)
+            if (car.Count == 0)
             {
                 return NotFound();
             }
@@ -57,11 +53,6 @@ namespace Cars.Controllers
         {
             try
             {
-                if (carAsDto == null)
-                {
-                    return BadRequest("No car was provided");
-                }
-
                 CarDtoValidator validator = new CarDtoValidator();
 
                 validator.ValidateAndThrow(carAsDto);

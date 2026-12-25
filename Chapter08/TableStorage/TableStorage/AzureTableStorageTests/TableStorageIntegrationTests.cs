@@ -19,7 +19,7 @@ namespace AzureTableStorageTests
             {
                 new MemoryConfigurationProvider(new MemoryConfigurationSource
                 {
-                    InitialData = new Dictionary<string, string>
+                    InitialData = new Dictionary<string, string?>
                     {
                         {"AzureStorageConnectionString", "UseDevelopmentStorage=true"},
                         {nameof(MasterFileOptions.TableName), "TestFile"}
@@ -53,7 +53,7 @@ namespace AzureTableStorageTests
                 SasUrl = ""
             };
 
-            Response response = await _provider.GetService<IStorageTableService>().UpsertEntityAsync(entity);
+            Response response = await _provider.GetRequiredService<IStorageTableService>().UpsertEntityAsync(entity);
 
             Assert.Equal(204, response.Status);
         }

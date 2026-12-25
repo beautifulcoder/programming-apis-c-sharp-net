@@ -22,7 +22,7 @@ public class CarRepository(DatabaseConnectionFactory _databaseConnectionFactory)
         return await db.QueryAsync<Car>(sqlTemplate.RawSql, sqlTemplate.Parameters);
     }
 
-    public async Task<List<CarFlat?>> Get(int id)
+    public async Task<List<CarFlat>> Get(int id)
     {
         var query = "select * from car c left join options o on o.car_id = c.id where c.id = @id";
         using var db = _databaseConnectionFactory.GetConnection();

@@ -1,7 +1,6 @@
 using Cars.Data.Entities;
 using Cars.Data.DTOs;
 using Cars.Data.Interfaces;
-using Cars.Data.Repositories;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Cars.Controllers
