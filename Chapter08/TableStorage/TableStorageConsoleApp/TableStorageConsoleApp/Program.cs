@@ -1,4 +1,6 @@
 ﻿using Azure.Data.Tables;
+using System.Diagnostics.CodeAnalysis;
+using System.Globalization;
 using TableStorageConsoleApp.Models;
 using TableStorageConsoleApp.Services;
 
@@ -6,7 +8,8 @@ namespace TableStorageConsoleApp
 {
     public class Program
     {
-        static void Main(string[] args)
+        [DoesNotReturn]
+        static void Main()
         {
             Console.WriteLine("Loading...");
             var connectionString = Environment.GetEnvironmentVariable("AZURE_STORAGE_CONNECTION_STRING")
@@ -31,9 +34,9 @@ namespace TableStorageConsoleApp
                     case 0:
                         throw new ArgumentException("Argument Exception");
                     case 1:
-                        throw new ArgumentNullException("Argument Null Exception");
+                        throw new ArgumentNullException(null, "Argument Null Exception");
                     case 2:
-                        throw new ArgumentOutOfRangeException("Argument Out Of Range Exception");
+                        throw new ArgumentOutOfRangeException(null, "Argument Out Of Range Exception");
                     case 3:
                         throw new DivideByZeroException("Divide By Zero Exception");
                     case 4:
@@ -60,7 +63,7 @@ namespace TableStorageConsoleApp
                 TableModel entity = new TableModel
                 {
                     PartitionKey = ex.GetType().Name,
-                    RowKey = $"TableStorageConsoleApp-{DateTime.UtcNow.ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ")}",
+                    RowKey = $"TableStorageConsoleApp-{DateTime.UtcNow.ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ", CultureInfo.InvariantCulture)}",
                     Message = ex.Message,
                     Timestamp = DateTimeOffset.UtcNow
                 };

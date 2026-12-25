@@ -7,14 +7,14 @@ namespace ClientApp
     {
         private static readonly string clientId = "<your client id>";
         private static readonly string tenantId = "<your tenantId>";
-        static async Task Main(string[] args)
+        static async Task Main()
         {
             DefaultAzureCredential cred = new DefaultAzureCredential(new DefaultAzureCredentialOptions
             {
                 TenantId = tenantId
             });
             //ClientSecretCredential cred = new ClientSecretCredential(tenantId, clientId, "<your secret>");
-            Azure.Core.AccessToken token = await cred.GetTokenAsync(new Azure.Core.TokenRequestContext(new string[]
+            Azure.Core.AccessToken token = await cred.GetTokenAsync(new Azure.Core.TokenRequestContext(new[]
             {
                 clientId
             }), CancellationToken.None);
