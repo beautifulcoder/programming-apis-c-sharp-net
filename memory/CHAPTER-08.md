@@ -20,6 +20,8 @@ accepts the `AZURE_STORAGE_CONNECTION_STRING` environment variable.
   entities to the `TestFile` table. Each suite starts and disposes its own
   container and service provider; no shared emulator or fixed
   `UseDevelopmentStorage=true` setup is required.
+- The Functions smoke suite also checks `/api/healthz` in a disposable host;
+  that endpoint does not itself test storage access.
 - The console sample creates one client/service and repeatedly generates
   exceptions to write to the `ExceptionsTable`; stop it with Ctrl+C.
 
@@ -46,6 +48,5 @@ next start.
 The DTO and Options projects, the Table Storage solution, and the console
 project all built. Removed the unnecessary explicit `System.Net.Http`,
 `System.Net.Primitives`, and `System.Text.RegularExpressions` references from
-the .NET 10 Functions project. A forced rebuild now succeeds with only the
-four existing nullability warnings in the integration tests: two in the
-in-memory configuration data and two from nullable service resolution.
+the .NET 10 Functions project. An earlier forced rebuild reported four
+integration-test nullability warnings; those were subsequently resolved.

@@ -3,7 +3,7 @@
 Read only the topics relevant to the current task. Notes capture prior findings
 and decisions and may need verification against the current repository.
 
-- [API boundaries](API-BOUNDARIES.md) - Controller, service, repository, DTO, and entity boundaries.
+- [API boundaries](API-BOUNDARIES.md) - Completed Cars controller/service and DTO/entity refactor.
 - [Azurite](AZURITE.md) - Shared local Azure Storage emulator setup and lifecycle.
 - [Build, lint, and format](BUILD-LINT-FORMAT.md) - Build, lint severity, formatting, and package findings.
 - [SQL database](SQL-DATABASE.md) - Shared Cars SQL Server setup, data, and lifecycle.

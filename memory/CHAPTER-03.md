@@ -124,10 +124,10 @@ including for previously deleted or NULL-flagged rows, and does not insert a
 missing row. `Tests\Chapter03.IntegrationTests` exercises POST, active PUT and
 GET, DELETE, and PUT with deleted and NULL flags against disposable SQL Server.
 
-The same mismatch was subsequently corrected in Chapter 4, Chapter 5 Paging
-and Validation, and Chapter 8 DTO and Options. The DTOs and validators in
-those examples now use numeric flags too. See `SQL-DATABASE.md` for the
-shared behavior and verification.
+The entity flag mismatch was also corrected in Chapter 4, Chapter 5 Paging
+and Validation, and Chapter 8 DTO and Options. Chapter 4's DTO does not expose
+the flag; the Chapter 5 and 8 DTOs use numeric flags. See `SQL-DATABASE.md`
+for the shared behavior and verification.
 
 ## Cleanup
 

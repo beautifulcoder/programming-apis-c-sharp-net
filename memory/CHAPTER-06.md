@@ -44,6 +44,9 @@ The welcome and products endpoints returned HTTP 200 locally. The existing
 `local.settings.json` points `AzureWebJobsStorage` at a local emulator, not
 Azure; these HTTP examples worked without running that emulator.
 
+The automated Functions smoke suite also checks the products endpoint using a
+disposable Functions host and Azurite; see [Refactor follow-ups](REFACTOR.md).
+
 ## Cleanup after the book
 
 Once finished with the book, uninstall Core Tools:

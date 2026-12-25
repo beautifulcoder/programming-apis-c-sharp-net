@@ -61,6 +61,10 @@ returned HTTP 202, the status changed from `Running` to `Completed`, and
 `Chapter07\DurableFunctionsChapter07\bin\output\myfile.txt` contained
 `hello durable world!`. All three HTTP examples returned HTTP 200.
 
+The automated Functions smoke suite starts an orchestration, sends `MyEvent`,
+and waits for completion using disposable containers; see
+[Refactor follow-ups](REFACTOR.md).
+
 ## Cleanup
 
 See [Azurite](AZURITE.md) for container cleanup and

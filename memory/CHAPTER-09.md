@@ -60,6 +60,9 @@ Both projects in `Chapter09\AuthAndAuthChapter09.sln` built with .NET 10 using
 reported two existing nullable-return warnings in `MyOrchestrator.cs`.
 
 No authenticated end-to-end test was performed and no Azure resources or
-identities were created. A local Functions host was briefly started outside
-Docker before the Docker-only requirement was clarified, then stopped without
-verifying an HTTP response. No container was started for this chapter.
+identities were created. During the initial check, a local Functions host was
+briefly started, then stopped without verifying an HTTP response.
+
+The automated Functions smoke suite now checks the anonymous products endpoint
+in a disposable host and Azurite; it does not test authentication. See
+[Refactor follow-ups](REFACTOR.md).

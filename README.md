@@ -2,7 +2,7 @@
 
 <a href="https://www.packtpub.com/en-in/product/programming-apis-with-c-and-net-9781803231099"> <img src="https://content.packt.com/_/image/xxlarge/B21998/cover_image.jpg" alt="Programming APIs with C# and .NET" itemprop="url" height="256px" align="right">
 
-This is the code repository for [Programming APIs with C# and .NET](https://www.packtpub.com/en-in/product/programming-apis-with-c-and-net-9781803231099), published by Packt.
+This is an independent fork of the [code repository](https://github.com/PacktPublishing/Programming-APIs-with-C-Sharp-and-.NET) for [Programming APIs with C# and .NET](https://www.packtpub.com/en-in/product/programming-apis-with-c-and-net-9781803231099), published by Packt. I am not affiliated with the book's authors; I work on this fork mostly for fun and learning.
 
 **Develop high-performance APIs that ensure seamless application communication and enhanced security**
 
