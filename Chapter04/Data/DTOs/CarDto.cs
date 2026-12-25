@@ -3,13 +3,13 @@ namespace Cars.Data.DTOs;
 public class CarDto
 {
     public int Id { get; set; }
-    public string Name { get; set; } = null!;
-    public string Mpg { get; set; } = null!;
-    public string Cylinders { get; set; } = null!;
-    public string Displacement { get; set; } = null!;
-    public string Horsepower { get; set; } = null!;
-    public string Weight { get; set; } = null!;
-    public string Acceleration { get; set; } = null!;
-    public string ModelYear { get; set; } = null!;
-    public string Origin { get; set; } = null!;
+    public required string Name { get; set; }
+    public required string Mpg { get; set; }
+    public required string Cylinders { get; set; }
+    public required string Displacement { get; set; }
+    public required string Horsepower { get; set; }
+    public required string Weight { get; set; }
+    public required string Acceleration { get; set; }
+    public required string ModelYear { get; set; }
+    public required string Origin { get; set; }
 }
