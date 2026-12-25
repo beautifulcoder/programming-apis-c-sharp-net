@@ -1,4 +1,4 @@
-﻿namespace FunctionChapter6
+﻿namespace FunctionsChapter06
 {
     public class MyOptions
     {

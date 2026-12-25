@@ -2,7 +2,9 @@ using Cars.Data;
 using Cars.Data.Interfaces;
 using Cars.Data.Repositories;
 
-public partial class Program
+namespace Cars;
+
+public class Program
 {
     public static void Main(string[] args)
     {
@@ -13,7 +15,7 @@ public partial class Program
         builder.Services.AddEndpointsApiExplorer();
         builder.Services.AddSwaggerGen();
 
-        builder.Services.AddAutoMapper(cfg => { }, typeof(Program));
+        builder.Services.AddAutoMapper(_ => { }, typeof(Program));
         // Load DB configuration and register the connection factory for injection
         var configuration = builder.Configuration;
         builder.Services.Configure<DbSettings>(configuration.GetSection("ConnectionStrings"));

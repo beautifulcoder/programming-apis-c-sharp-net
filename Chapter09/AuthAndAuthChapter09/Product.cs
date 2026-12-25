@@ -1,10 +1,9 @@
-using FunctionChapter6;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Azure.Functions.Worker;
 using Microsoft.Extensions.Logging;
 
-namespace FunctionsChapter6
+namespace AuthAndAuthChapter09
 {
     public class Products(ILogger<Products> _logger)
     {

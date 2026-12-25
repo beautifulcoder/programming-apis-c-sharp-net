@@ -1,10 +1,10 @@
-﻿using Azure.Identity;
-using AzureTableStorage.Extensions;
+﻿using AzureTableStorage.Extensions;
 using AzureTableStorage.Models;
 using Microsoft.Azure.Functions.Worker.Extensions.OpenApi.Extensions;
-using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
+
+namespace AzureTableStorage;
 
 public class Program
 {
@@ -17,7 +17,7 @@ public class Program
                 services.AddHttpClient();
                 services.AddMemoryCache();
 
-                services.AddAutoMapper(cfg => { }, typeof(Program));
+                services.AddAutoMapper(_ => { }, typeof(Program));
                 services.Configure<MasterFileOptions>(
                     builder.Configuration.GetSection(nameof(MasterFileOptions)));
                 services.RegisterStorageTableServices(builder.Configuration);

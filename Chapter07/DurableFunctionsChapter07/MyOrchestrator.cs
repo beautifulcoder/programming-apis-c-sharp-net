@@ -5,12 +5,12 @@ using Microsoft.DurableTask.Client;
 using Microsoft.Extensions.Logging;
 using System.Dynamic;
 
-namespace FunctionsChapter6
+namespace DurableFunctionsChapter07
 {
     public static class MyOrchestrator
     {
         [Function(nameof(MyOrchestrator))]
-        public static async Task<object> RunOrchestrator(
+        public static async Task<object?> RunOrchestrator(
             [OrchestrationTrigger] TaskOrchestrationContext context)
         {
             await context.CallActivityAsync(nameof(SayHello));
@@ -20,7 +20,7 @@ namespace FunctionsChapter6
         }
 
         [Function(nameof(SayHello))]
-        public static async Task<string> SayHello([ActivityTrigger] string contents, FunctionContext executionContext)
+        public static async Task<string?> SayHello([ActivityTrigger] string contents, FunctionContext executionContext)
         {
             await File.WriteAllTextAsync("myfile.txt", contents);
             return default;

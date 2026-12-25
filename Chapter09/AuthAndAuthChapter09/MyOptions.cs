@@ -1,4 +1,4 @@
-﻿namespace FunctionChapter6
+﻿namespace AuthAndAuthChapter09
 {
     public class MyOptions
     {

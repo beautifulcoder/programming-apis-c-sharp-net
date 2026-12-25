@@ -1,9 +1,9 @@
 ﻿using System.Net;
-using AzureFunc.Functions.HttpTriggers.Base;
+using AzureTableStorage.Functions.HttpTriggers.Base;
 using Microsoft.Azure.Functions.Worker;
 using Microsoft.Azure.Functions.Worker.Http;
 
-namespace MasterFile.AzureFunc.Functions.HttpTriggers
+namespace AzureTableStorage.Functions.HttpTriggers
 {
     public class GetHealthCheckHttpTrigger : HttpTriggerBase
     {

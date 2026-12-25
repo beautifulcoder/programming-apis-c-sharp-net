@@ -1,4 +1,4 @@
-﻿namespace FunctionChapter6
+﻿namespace DurableFunctionsChapter07
 {
     public class MyOptions
     {

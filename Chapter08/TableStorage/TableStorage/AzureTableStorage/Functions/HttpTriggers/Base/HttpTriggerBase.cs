@@ -1,7 +1,7 @@
 ﻿using System.Net;
 using Microsoft.Azure.Functions.Worker.Http;
 
-namespace AzureFunc.Functions.HttpTriggers.Base
+namespace AzureTableStorage.Functions.HttpTriggers.Base
 {
     public class HttpTriggerBase
     {

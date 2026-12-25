@@ -4,7 +4,9 @@ using Cars.Data.Interfaces;
 using Cars.Data.Repositories;
 using Microsoft.OpenApi.Models;
 
-public partial class Program
+namespace Cars;
+
+public class Program
 {
     public static void Main(string[] args)
     {
@@ -15,7 +17,7 @@ public partial class Program
         builder.Services.AddEndpointsApiExplorer();
         builder.Services.AddSwaggerGen();
 
-        builder.Services.AddAutoMapper(cfg => { }, typeof(Program));
+        builder.Services.AddAutoMapper(_ => { }, typeof(Program));
 
         builder.Services.AddSwaggerGen(
          c =>

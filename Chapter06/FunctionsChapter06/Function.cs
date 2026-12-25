@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.Azure.Functions.Worker;
 using Microsoft.Extensions.Logging;
 
-namespace FunctionsChapter6
+namespace FunctionsChapter06
 {
     public class Function(ILogger<Function> _logger)
     {

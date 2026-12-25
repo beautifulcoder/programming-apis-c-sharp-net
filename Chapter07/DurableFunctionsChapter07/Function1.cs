@@ -1,11 +1,10 @@
-using FunctionChapter6;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Azure.Functions.Worker;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 
-namespace FunctionsChapter6
+namespace DurableFunctionsChapter07
 {
     public class Function1(IOptions<MyOptions> _options, ILogger<Function1> _logger)
     {
