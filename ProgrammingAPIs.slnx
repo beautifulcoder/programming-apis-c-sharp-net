@@ -2,22 +2,27 @@
   <Folder Name="/Chapter03/">
     <Project Path="Chapter03/Cars.csproj" />
     <Project Path="Tests/Chapter03.UnitTests/Chapter03.UnitTests.csproj" />
+    <Project Path="Tests/Chapter03.IntegrationTests/Chapter03.IntegrationTests.csproj" />
   </Folder>
   <Folder Name="/Chapter04/">
     <Project Path="Chapter04/Cars.csproj" />
     <Project Path="Tests/Chapter04.UnitTests/Chapter04.UnitTests.csproj" />
+    <Project Path="Tests/Chapter04.IntegrationTests/Chapter04.IntegrationTests.csproj" />
   </Folder>
   <Folder Name="/Chapter05/" />
   <Folder Name="/Chapter05/Paging/">
     <Project Path="Chapter05/Paging/Cars.csproj" />
     <Project Path="Tests/Chapter05.Paging.UnitTests/Chapter05.Paging.UnitTests.csproj" />
+    <Project Path="Tests/Chapter05.Paging.IntegrationTests/Chapter05.Paging.IntegrationTests.csproj" />
   </Folder>
   <Folder Name="/Chapter05/Validation/">
     <Project Path="Chapter05/Validation/Cars.csproj" />
     <Project Path="Tests/Chapter05.Validation.UnitTests/Chapter05.Validation.UnitTests.csproj" />
+    <Project Path="Tests/Chapter05.Validation.IntegrationTests/Chapter05.Validation.IntegrationTests.csproj" />
   </Folder>
   <Folder Name="/Chapter06/">
     <Project Path="Chapter06/FunctionsChapter06/FunctionsChapter06.csproj" />
+    <Project Path="Tests/Functions.IntegrationTests/Functions.IntegrationTests.csproj" />
   </Folder>
   <Folder Name="/Chapter07/">
     <Project Path="Chapter07/DurableFunctionsChapter07/DurableFunctionsChapter07.csproj" />
@@ -26,10 +31,12 @@
   <Folder Name="/Chapter08/DTO/">
     <Project Path="Chapter08/DTO/Cars.csproj" />
     <Project Path="Tests/Chapter08.DTO.UnitTests/Chapter08.DTO.UnitTests.csproj" />
+    <Project Path="Tests/Chapter08.DTO.IntegrationTests/Chapter08.DTO.IntegrationTests.csproj" />
   </Folder>
   <Folder Name="/Chapter08/Options/">
     <Project Path="Chapter08/Options/Cars.csproj" />
     <Project Path="Tests/Chapter08.Options.UnitTests/Chapter08.Options.UnitTests.csproj" />
+    <Project Path="Tests/Chapter08.Options.IntegrationTests/Chapter08.Options.IntegrationTests.csproj" />
   </Folder>
   <Folder Name="/Chapter08/TableStorage/" />
   <Folder Name="/Chapter08/TableStorage/TableStorage/">

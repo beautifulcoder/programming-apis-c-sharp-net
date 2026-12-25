@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.8.0" />
+    <PackageReference Include="SSH.NET" Version="2026.0.1" />
+    <PackageReference Include="Testcontainers.Azurite" Version="4.10.0" />
+    <PackageReference Include="xunit" Version="2.5.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.5.3" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\Chapter06\FunctionsChapter06\FunctionsChapter06.csproj" ReferenceOutputAssembly="false" />
+    <ProjectReference Include="..\..\Chapter07\DurableFunctionsChapter07\DurableFunctionsChapter07.csproj" ReferenceOutputAssembly="false" />
+    <ProjectReference Include="..\..\Chapter08\TableStorage\TableStorage\AzureTableStorage\AzureTableStorage.csproj" ReferenceOutputAssembly="false" />
+    <ProjectReference Include="..\..\Chapter09\AuthAndAuthChapter09\AuthAndAuthChapter09.csproj" ReferenceOutputAssembly="false" />
+    <Using Include="Xunit" />
+  </ItemGroup>
+</Project>
