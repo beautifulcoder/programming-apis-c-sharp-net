@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="..\Cars.IntegrationTests.props" />
+  <ItemGroup>
+    <ProjectReference Include="..\..\Chapter05\Paging\Cars.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <DefineConstants>$(DefineConstants);CHAPTER03</DefineConstants>
+  </PropertyGroup>
+  <Import Project="..\Cars.IntegrationTests.props" />
+  <ItemGroup>
+    <ProjectReference Include="..\..\Chapter03\Cars.csproj" />
+  </ItemGroup>
+</Project>
