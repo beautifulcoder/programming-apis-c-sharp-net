@@ -5,27 +5,31 @@ using AzureTableStorage.Models;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Configuration.Memory;
 using Microsoft.Extensions.DependencyInjection;
+using Testcontainers.Azurite;
 
 namespace TableStorageTests
 {
-    public class TableStorageIntegrationTests
+    public class TableStorageIntegrationTests : IAsyncLifetime
     {
-        private readonly IServiceProvider _provider;
+        private readonly AzuriteContainer _container = new AzuriteBuilder("mcr.microsoft.com/azure-storage/azurite:3.35.0").Build();
+        private ServiceProvider? _provider;
 
-        public TableStorageIntegrationTests()
+        public async Task InitializeAsync()
         {
+            await _container.StartAsync();
+
             var serviceCollection = new ServiceCollection();
-            var config = new ConfigurationRoot(new List<IConfigurationProvider>
-            {
+            var config = new ConfigurationRoot(
+            [
                 new MemoryConfigurationProvider(new MemoryConfigurationSource
                 {
                     InitialData = new Dictionary<string, string?>
                     {
-                        {"AzureStorageConnectionString", "UseDevelopmentStorage=true"},
+                        {"AzureStorageConnectionString", _container.GetConnectionString()},
                         {nameof(MasterFileOptions.TableName), "TestFile"}
                     }
                 })
-            });
+            ]);
 
             serviceCollection.AddSingleton<IConfiguration>(config);
             serviceCollection.AddOptions<MasterFileOptions>()
@@ -37,8 +41,14 @@ namespace TableStorageTests
             _provider = serviceCollection.BuildServiceProvider();
         }
 
+        public async Task DisposeAsync()
+        {
+            _provider?.Dispose();
+            await _container.DisposeAsync();
+        }
+
         [Fact]
-        public async Task KickOff()
+        public async Task UpsertEntityReturnsNoContent()
         {
             var entity = new MasterFileTableModel
             {
@@ -53,7 +63,7 @@ namespace TableStorageTests
                 SasUrl = ""
             };
 
-            Response response = await _provider.GetRequiredService<IStorageTableService>().UpsertEntityAsync(entity);
+            Response response = await _provider!.GetRequiredService<IStorageTableService>().UpsertEntityAsync(entity);
 
             Assert.Equal(204, response.Status);
         }
