@@ -18,16 +18,20 @@ the Chapter 5 and 8 DTOs also use `int?`. Send JSON numbers such as
 `"is_deleted": 0`, not strings. Chapter 3's DTO has no deletion flag.
 
 New cars default to active when the flag is omitted. SQL `NULL` remains
-nullable on reads and updates; the examples' active-list queries only match
-`0`, so `NULL` rows are not listed as active. The Chapter 5 Validation and
+nullable on reads; Chapter 3 PUT preserves the stored flag because its DTO
+does not expose it, while the later DTOs can supply it. The examples'
+active-list queries only match `0`, so `NULL` rows are not listed as active.
+The Chapter 5 Validation and
 Chapter 8 Options POST validators require numeric `0`; they reject `1` and
 `null`. Chapter 8 Options maps the flag from the joined car row into its DTO.
 Chapter 3's single-car lookup excludes deleted and `NULL` rows; the other
 examples' single-car lookups do not apply that filter.
 
 After normalization, all six Cars projects built. SQL-backed checks exercised
-creation, numeric updates, `NULL` updates, and soft deletion; the five later
-examples also returned `NULL` and `1` correctly on individual reads. The two
+creation, numeric updates, `NULL` updates, and soft deletion before the DTO
+boundary refactor; the five later examples also returned `NULL` and `1`
+correctly on individual reads. Chapter 3's DTO PUT now preserves the existing
+flag. The two
 validators rejected `1` and `null`. Test rows were removed, the 398 dataset
 rows remained active, and SQL Server was stopped.
 

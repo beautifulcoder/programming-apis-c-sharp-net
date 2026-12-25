@@ -16,14 +16,10 @@ accepts the `AZURE_STORAGE_CONNECTION_STRING` environment variable.
   `AzureStorageConnectionString` and defaults to `UseDevelopmentStorage=true`.
   The host binds `MasterFileOptions` at startup. Its only function is still a
   health check; there is no HTTP function that writes a table entity.
-- The integration tests use the Azurite connection string and write unique
-  entities to the `TestFile` table. I ran all three; they passed against
-  Azurite, but the tests are poorly structured: they require a pre-started
-  shared container, build service providers without disposing them, and use
-  nullable-unsafe service resolution.
-- Follow-up: migrate the integration tests to Testcontainers so each test run
-  starts and disposes its own Azurite container instead of requiring a
-  pre-started shared container. Do not make that test change yet.
+- The integration tests use Testcontainers Azurite containers and write unique
+  entities to the `TestFile` table. Each suite starts and disposes its own
+  container and service provider; no shared emulator or fixed
+  `UseDevelopmentStorage=true` setup is required.
 - The console sample creates one client/service and repeatedly generates
   exceptions to write to the `ExceptionsTable`; stop it with Ctrl+C.
 

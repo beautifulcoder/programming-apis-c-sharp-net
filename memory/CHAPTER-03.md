@@ -87,9 +87,9 @@ Commands used PowerShell `Invoke-WebRequest` and `Invoke-RestMethod`.
 The `POST` body used the DTO property names (`Id`, `Name`, `Mpg`, `ModelYear`,
 and similar names).
 
-The `PUT` body used the entity property names and lower-case fields
+At the time, the `PUT` body used the entity property names and lower-case fields
 (`id`, `name`, `mpg`, `model_year`, `origin`, and `is_deleted`). This is the
-important payload detail:
+historical payload; the current API uses the DTO shape instead:
 
 ```json
 {
@@ -112,8 +112,17 @@ so a numeric JSON value failed PUT validation. It is now `int?`, matching the
 nullable SQL `int`; the DTO has no deletion flag. New Chapter 3 cars default
 to `0` so they are visible to the repository's active-car filter.
 After the change, a fresh POST was immediately readable with `is_deleted: 0`;
-PUT with numeric `0`, GET of the updated car, DELETE, and the final 404 all
-passed. The test row was removed and the 398 dataset rows remained active.
+the then-current entity-based PUT, GET, DELETE, and final 404 all passed.
+The test row was removed and the 398 dataset rows remained active.
+
+## DTO update regression
+
+The later DTO-boundary refactor made PUT map a DTO without an `is_deleted`
+field to a new entity, causing updates to write NULL and disappear from active
+reads. PUT now uses a dedicated SQL update that leaves `is_deleted` unchanged,
+including for previously deleted or NULL-flagged rows, and does not insert a
+missing row. `Tests\Chapter03.IntegrationTests` exercises POST, active PUT and
+GET, DELETE, and PUT with deleted and NULL flags against disposable SQL Server.
 
 The same mismatch was subsequently corrected in Chapter 4, Chapter 5 Paging
 and Validation, and Chapter 8 DTO and Options. The DTOs and validators in

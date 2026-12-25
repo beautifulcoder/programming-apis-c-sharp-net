@@ -95,8 +95,35 @@ Docker:
 dotnet test ProgrammingAPIs.slnx --filter "FullyQualifiedName~CarsUnitTests"
 ```
 
-The existing Table Storage integration tests are excluded by this filter. They
-currently require a running Azurite instance and write to its `TestFile` table.
+## Integration tests
+
+The six Cars APIs have basic HTTP and SQL Server smoke tests:
+
+```powershell
+dotnet test ProgrammingAPIs.slnx --filter "FullyQualifiedName~CarsIntegrationTests" -m:1
+```
+
+They start disposable SQL Server containers, use the repository's schema, and
+require Docker and acceptance of the SQL Server container license terms.
+Running one project at a time limits memory use. Chapter 3 also tests PUT.
+
+The Table Storage integration tests start disposable Azurite containers:
+
+```powershell
+dotnet test ProgrammingAPIs.slnx --filter "FullyQualifiedName~TableStorageIntegrationTests" -m:1
+```
+
+They require Docker.
+
+The Functions smoke tests run the four Functions hosts in disposable containers:
+
+```powershell
+dotnet test Tests\Functions.IntegrationTests\Functions.IntegrationTests.csproj
+```
+
+Docker is required; the tests use disposable Azurite storage and do not require
+Azure credentials or Functions Core Tools. Chapter 7 exercises a Durable
+orchestration; Chapter 9's smoke test does not test authentication.
 
 ## Related products
 * Building an API Product [[Packt]](https://www.packtpub.com/en-in/product/building-an-api-product-9781837638536) [[Amazon]](https://a.co/d/817lB7v)

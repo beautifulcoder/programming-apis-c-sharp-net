@@ -46,24 +46,41 @@ Follow-up backlog for repository-wide cleanup.
   4, 5, and 8, plus the Chapter 5 Validation and Chapter 8 Options validators.
   Their shared, conditionally compiled tests are in `Tests\Shared`.
 - Prioritize tests that expose real behavior changes and are currently missing.
-- Cars controllers and mapping, Functions, and client apps still need focused
-  unit tests. Run the existing Cars unit tests without infrastructure using
+- Cars controllers, mapping, and client apps remain unit-test candidates. The
+  simple Functions examples are better covered by host smoke tests. Run the
+  existing Cars unit tests without infrastructure using
   `dotnet test ProgrammingAPIs.slnx --filter "FullyQualifiedName~CarsUnitTests"`.
-- The existing Table Storage test projects contain three emulator-dependent
-  upsert tests and one isolated OpenAPI YAML rendering test.
+- The Table Storage test projects contain three container-backed upsert tests
+  and one isolated OpenAPI YAML rendering test.
 - Cars chapters use separate `Cars.csproj` projects and overlapping `Cars`
   namespaces; isolate their test targets to avoid assembly/type collisions.
 
 ## Integration tests
 
+- Full suite: `dotnet test ProgrammingAPIs.slnx -m:1 --nologo` passed all
+  109 tests on December 25, 2026, with none skipped. Docker is required;
+  `-m:1` runs test projects sequentially to limit container memory use.
 - Add at least one integration test project or test suite per project file being
   integrated, so every runnable project has an integration coverage target.
 - Integration tests should use Testcontainers instead of assumptions about
   local developer services or manually configured emulator processes.
-- The current Table Storage integration projects do not reference Testcontainers.
-- Current integration setup uses `UseDevelopmentStorage=true` and should be
-  replaced or isolated with disposable container-backed infrastructure.
-- Existing storage tests write to the fixed `TestFile` table and do not clean
-  up their rows; do not run them against a shared emulator without isolation.
+- Six isolated Cars integration projects share `Tests\Shared\CarsApiSmokeTests.cs`.
+  They exercise create, list, detail, delete, and missing-car HTTP requests
+  against disposable SQL Server 2025 containers using `Chapter02\initialize-docker.sql`.
+  Run sequentially with
+  `dotnet test ProgrammingAPIs.slnx --filter "FullyQualifiedName~CarsIntegrationTests" -m:1`.
+- Chapter 3 PUT now uses an update that leaves the stored `is_deleted` flag
+  unchanged. Its integration smoke test checks active, deleted, and NULL flags,
+  and its service unit test checks a missing car is not inserted.
+- The Table Storage integration projects now reference Testcontainers.Azurite
+  and start disposable `mcr.microsoft.com/azure-storage/azurite:3.35.0`
+  containers with unique entity keys.
+- Their service providers and containers are disposed through xUnit
+  `IAsyncLifetime`; they no longer use `UseDevelopmentStorage=true`.
+- `Tests\Functions.IntegrationTests` runs each Chapter 6, 7, 8, and 9 Functions
+  host in a disposable .NET 10 Functions container with isolated Azurite. It
+  checks an HTTP route in each host and completes the Chapter 7 orchestration
+  after sending an event. Local settings are excluded from container copies;
+  Chapter 9's test does not cover authentication.
 - Use container lifecycle and cleanup consistent with the repository's existing
   runtime cleanup guidance.
