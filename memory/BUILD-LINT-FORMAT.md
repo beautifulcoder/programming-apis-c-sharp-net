@@ -13,14 +13,13 @@ warnings.
 
 ## Forced rebuild findings
 
-A forced rebuild reported 111 repository-wide warnings. These findings are not
-caused by the API boundary refactor:
-
-- 184 `CS8618` warnings: non-nullable properties that are not initialized.
-- 16 `CS8603` warnings: possible null reference returns.
-- 10 `CS8619` warnings: nullability mismatches in test configuration dictionaries.
-- 6 `CS0105` warnings: duplicate `using` directives.
-- 6 `CS8602` warnings: possible null dereferences.
+The non-nullable property initialization warnings were resolved by marking
+required car entity and DTO string properties with `required`; the optional
+options collection defaults to an empty list. The latest forced full-solution
+build completes with 0 compiler warnings and 0 errors. Remaining nullable
+contracts were corrected for missing car lookups, nullable orchestration
+outputs, non-null `CarFlat` query results, and test configuration/service
+resolution.
 
 Incremental builds may report zero warnings when outputs are up to date. A
 `dotnet build ProgrammingAPIs.slnx --no-restore --no-incremental` forced rebuild
@@ -61,9 +60,29 @@ To save a lint report temporarily instead of writing XML documentation:
 jb inspectcode ProgrammingAPIs.slnx --output=inspectcode.xml --format=Xml --no-build --verbosity=OFF
 ```
 
-The lint run reported 447 issues. The largest groups were 96 `CS8618`
-warnings, 76 properties that can be made init-only, and 51 unused automatic
-property accessors. The generated XML report is not kept in the repository.
+With the `.editorconfig` naming rule set to `hint`, the latest `jb inspectcode`
+run reports 13 warnings and 148 suggestions. All 25 redundant `using`, 22
+namespace, 11 unused local parameter, 6 redundant jump, and 5 nullable-API
+condition warnings, plus 5 single-part partial type and 4 invalid XML
+documentation warnings and 2 unresolved text references, have been resolved.
+The only remaining warnings are 13 unused automatic property accessors. The
+console sample's intentionally infinite entry point is marked `DoesNotReturn`;
+its timestamp row keys use invariant culture. No compiler nullability warnings
+remain.
+
+Keep the 13 flagged accessors: seven getters on Azure Table Storage entities
+are used for entity serialization, and six DTO setters are used by JSON
+deserialization or AutoMapper. Static analysis can miss framework-driven
+access; Dapper entity accessors also require care for database mapping.
+
+The five nullable-API conditions were redundant POST body null checks in
+`[ApiController]` actions. Chapter 3 was smoke-tested after their removal:
+empty, JSON `null`, incomplete, and malformed bodies all returned HTTP 400.
+
+Chapter 6, 7, and 9 Functions namespaces and the Cars `Program` namespaces now
+match their project folders; Chapter 8 Table Storage namespaces are rooted at
+`AzureTableStorage`. Related imports were updated. The generated XML report is
+not kept in the repository.
 
 ## Format
 
