@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="..\Cars.UnitTests.props" />
+  <ItemGroup>
+    <ProjectReference Include="..\..\Chapter05\Validation\Cars.csproj" />
+    <Compile Include="..\Shared\CarDtoValidatorTests.cs" Link="CarDtoValidatorTests.cs" />
+  </ItemGroup>
+</Project>

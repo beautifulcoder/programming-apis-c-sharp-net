@@ -86,6 +86,18 @@ Server volume.
 
 The SQL Server 2025 volume is named `programming-apis-cars_sqlserver-data-2025`.
 
+## Unit tests
+
+Run the Cars service and validation unit tests without SQL Server, Azurite, or
+Docker:
+
+```powershell
+dotnet test ProgrammingAPIs.slnx --filter "FullyQualifiedName~CarsUnitTests"
+```
+
+The existing Table Storage integration tests are excluded by this filter. They
+currently require a running Azurite instance and write to its `TestFile` table.
+
 ## Related products
 * Building an API Product [[Packt]](https://www.packtpub.com/en-in/product/building-an-api-product-9781837638536) [[Amazon]](https://a.co/d/817lB7v)
 * .NET MAUI for C# Developers [[Packt]](https://www.packtpub.com/en-in/product/net-maui-for-c-developers-9781837631520) [[Amazon]](https://a.co/d/gVYwBtC)

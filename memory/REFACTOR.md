@@ -42,14 +42,15 @@ Follow-up backlog for repository-wide cleanup.
 
 ## Unit tests
 
-- The repository has virtually no unit test coverage; add focused tests for
-  services and application behavior rather than relying mainly on integration
-  tests.
+- Six isolated Cars unit-test projects cover service behavior across Chapters 3,
+  4, 5, and 8, plus the Chapter 5 Validation and Chapter 8 Options validators.
+  Their shared, conditionally compiled tests are in `Tests\Shared`.
 - Prioritize tests that expose real behavior changes and are currently missing.
-- Solution discovery finds four tests in two projects, both referencing the
-  Chapter 8 Azure Table Storage Functions project: three emulator-dependent
-  upsert tests and one isolated OpenAPI YAML rendering test. There are no
-  dedicated unit tests for the Cars examples, Functions, or client apps.
+- Cars controllers and mapping, Functions, and client apps still need focused
+  unit tests. Run the existing Cars unit tests without infrastructure using
+  `dotnet test ProgrammingAPIs.slnx --filter "FullyQualifiedName~CarsUnitTests"`.
+- The existing Table Storage test projects contain three emulator-dependent
+  upsert tests and one isolated OpenAPI YAML rendering test.
 - Cars chapters use separate `Cars.csproj` projects and overlapping `Cars`
   namespaces; isolate their test targets to avoid assembly/type collisions.
 

@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <DefineConstants>$(DefineConstants);OPTIONS</DefineConstants>
+  </PropertyGroup>
+  <Import Project="..\Cars.UnitTests.props" />
+  <ItemGroup>
+    <ProjectReference Include="..\..\Chapter08\Options\Cars.csproj" />
+    <Compile Include="..\Shared\CarDtoValidatorTests.cs" Link="CarDtoValidatorTests.cs" />
+  </ItemGroup>
+</Project>
