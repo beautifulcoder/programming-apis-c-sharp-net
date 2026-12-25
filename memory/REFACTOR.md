@@ -46,6 +46,12 @@ Follow-up backlog for repository-wide cleanup.
   services and application behavior rather than relying mainly on integration
   tests.
 - Prioritize tests that expose real behavior changes and are currently missing.
+- Solution discovery finds four tests in two projects, both referencing the
+  Chapter 8 Azure Table Storage Functions project: three emulator-dependent
+  upsert tests and one isolated OpenAPI YAML rendering test. There are no
+  dedicated unit tests for the Cars examples, Functions, or client apps.
+- Cars chapters use separate `Cars.csproj` projects and overlapping `Cars`
+  namespaces; isolate their test targets to avoid assembly/type collisions.
 
 ## Integration tests
 
@@ -56,5 +62,7 @@ Follow-up backlog for repository-wide cleanup.
 - The current Table Storage integration projects do not reference Testcontainers.
 - Current integration setup uses `UseDevelopmentStorage=true` and should be
   replaced or isolated with disposable container-backed infrastructure.
+- Existing storage tests write to the fixed `TestFile` table and do not clean
+  up their rows; do not run them against a shared emulator without isolation.
 - Use container lifecycle and cleanup consistent with the repository's existing
   runtime cleanup guidance.

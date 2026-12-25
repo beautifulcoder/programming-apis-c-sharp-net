@@ -5,7 +5,7 @@ and decisions and may need verification against the current repository.
 
 - [API boundaries](API-BOUNDARIES.md) - Controller, service, repository, DTO, and entity boundaries.
 - [Azurite](AZURITE.md) - Shared local Azure Storage emulator setup and lifecycle.
-- [Build, lint, and format](BUILD-LINT-FORMAT.md) - Repository commands and package findings.
+- [Build, lint, and format](BUILD-LINT-FORMAT.md) - Build, lint severity, formatting, and package findings.
 - [SQL database](SQL-DATABASE.md) - Shared Cars SQL Server setup, data, and lifecycle.
 - [Runtime cleanup](RUNTIME-CLEANUP.md) - Stop and verify local processes and containers.
 - [Chapter 3](CHAPTER-03.md) - Cars API, SQL Server, and smoke tests.

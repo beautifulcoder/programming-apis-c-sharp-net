@@ -6,8 +6,9 @@ indent_size = 4
 end_of_line = crlf
 insert_final_newline = true
 
-[*.{csproj,xml}]
+[*.{csproj,xml,json}]
 indent_size = 2
 
 [*.cs]
 resharper_inconsistent_naming_highlighting = hint
+resharper_unused_auto_property_accessor_global_highlighting = hint
