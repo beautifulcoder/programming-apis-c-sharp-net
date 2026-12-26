@@ -26,7 +26,9 @@ Stop the container when finished using the local storage examples:
 docker stop programming-apis-azurite
 ```
 
-Stopping and restarting preserves its local storage; removing the container
-deletes that storage. Chapter 7 uses `UseDevelopmentStorage=true` for Durable
+Stopping and restarting preserves its local storage; removing its anonymous
+volume deletes that storage. The container and its volume were removed during
+cleanup; recreate the container using the command above when needed.
+Chapter 7 uses `UseDevelopmentStorage=true` for Durable
 Functions. The Chapter 8 Table Storage samples also use this connection string
 by default; see [Chapter 8](CHAPTER-08.md).

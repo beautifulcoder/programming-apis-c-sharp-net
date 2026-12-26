@@ -51,10 +51,9 @@ in the Development environment.
 
 Stop the SQL Server container after running examples; do not leave containers
 running. Stop any example application processes started for the task too.
-The plan is to delete the SQL Server container, its persistent volume, and
-the downloaded dataset and related Docker resources once finished with the
-book. Keep them until then; deleting the container alone does not delete the
-volume.
+The SQL Server container and its persistent volume were removed during
+cleanup, deleting the database data. Run the setup again to recreate them;
+deleting the container alone does not delete the volume.
 
 ```powershell
 docker stop programming-apis-cars-sqlserver-1
@@ -86,4 +85,4 @@ environment supplies the password. SQL Server can accept connections before
 the `Cars` database is ready, so wait for that database before querying it.
 
 The 398 rows and six blank horsepower values were verified after restarting
-the container. The container was then stopped.
+the container. The database was subsequently removed during cleanup.
